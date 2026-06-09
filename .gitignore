@@ -1,0 +1,8 @@
+# Local progress/state files
+*.local.json
+practical-logic-progress.json
+
+# OS/editor
+.DS_Store
+.vscode/
+.idea/
