@@ -1,7 +1,7 @@
 ---
 name: practical-logic
 description: Use when you want a Hermes Agent skill for step-by-step formal logic practice, practical text-logic review, or problem decomposition into facts, assumptions, hypotheses, checks, and next actions.
-version: 1.0.0
+version: 1.1.0
 author: Hermes Agent
 license: MIT
 metadata:
@@ -50,9 +50,9 @@ Before each course-mode response:
 4. Update progress after meaningful changes: module, step, phase, completed items, mistakes, strengths, last exercise, and `updated_at`.
 5. Use UTC ISO timestamps for `updated_at`.
 
-Practical modes may optionally add compact records to the same progress file, for example `practical_runs`, `strengths`, and `mistakes`.
+Route the request before loading state. Text and problem modes must not read, create, reset, or update the course progress file or course map. They operate only on the supplied text/problem and relevant task sources; do not store practical runs in course state.
 
-Do not let practical-mode bookkeeping overwrite course progress.
+Only course mode uses the lesson state. A course reset requires explicit confirmation; status, repeat, and example requests do not advance progress.
 
 ## Mode routing
 
@@ -165,7 +165,9 @@ Workflow:
    - `Было:` exact or shortened phrase;
    - `Проблема:` what is logically or editorially weak;
    - `Лучше:` concise replacement.
-5. If the user asks for a rewrite, also provide a cleaned final version.
+5. If the user asks for a rewrite, also provide a cleaned final version. Preserve locked/accepted fragments and the latest requested scope.
+6. Check block-level reasoning when relevant: each block has a role, adjacent blocks should not duplicate a conclusion, examples must support the current thesis rather than a rejected earlier frame, and the ending must close the actual argument.
+7. Keep source emotion and meaningful metaphors when they do not overclaim. Replace only unclear mechanisms or unsupported inferences, not personality.
 
 Catch especially:
 - tautology or duplicated meaning;
@@ -309,6 +311,6 @@ When the user shows a stable skill, append a compact record to `strengths`.
 - [ ] Course mode starts with one short idea and one example.
 - [ ] Text mode flags only meaningful logical/editorial issues.
 - [ ] Problem mode separates facts from assumptions.
-- [ ] Progress updates do not erase previous course state.
+- [ ] Text/problem modes never access course state; course updates preserve existing progress.
 - [ ] Replies are usable with a screen reader.
 - [ ] Text fallback commands are present when buttons are used.
